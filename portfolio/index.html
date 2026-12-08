@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web3 Creator Hub — 全栈链上创作激励平台</title>
+<style>
+  :root{
+    --bg:#0a0e17;--bg2:#0f1420;--card:#141b2b;--card2:#1a2234;
+    --border:#26304a;--txt:#e8edf7;--muted:#8d9ab5;--dim:#5c6880;
+    --accent:#6c8cff;--accent2:#22d3a6;--accent3:#f5a742;--danger:#ff6b7a;
+    --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  section{padding:88px 0;border-bottom:1px solid var(--border)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+  h2{font-size:32px;font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
+  .lead{color:var(--muted);font-size:16px;max-width:640px;margin-bottom:40px}
+  .grid{display:grid;gap:20px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(10,14,23,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+  .brand .dot{width:10px;height:10px;border-radius:3px;background:var(--accent2);box-shadow:0 0 12px var(--accent2)}
+  .navlinks{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+  .navlinks a:hover{color:var(--txt)}
+  .navtag{font-family:var(--mono);font-size:12px;color:var(--dim);border:1px solid var(--border);padding:5px 10px;border-radius:6px}
+
+  /* hero */
+  .hero{padding:96px 0 72px;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;top:-200px;right:-100px;width:560px;height:560px;background:radial-gradient(circle,rgba(108,140,255,.13),transparent 70%);pointer-events:none}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--accent2);border:1px solid rgba(34,211,166,.3);background:rgba(34,211,166,.06);padding:6px 12px;border-radius:20px;margin-bottom:24px}
+  .badge .pulse{width:7px;height:7px;border-radius:50%;background:var(--accent2)}
+  h1{font-size:52px;line-height:1.15;font-weight:650;letter-spacing:-.03em;margin-bottom:20px}
+  h1 span{color:var(--accent)}
+  .hero p{font-size:18px;color:var(--muted);max-width:660px;margin-bottom:36px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:9px;font-size:14px;font-weight:500;transition:.2s}
+  .btn-primary{background:var(--accent);color:#08101f}
+  .btn-primary:hover{background:#8aa4ff;transform:translateY(-1px)}
+  .btn-ghost{border:1px solid var(--border);color:var(--txt)}
+  .btn-ghost:hover{border-color:var(--muted);background:var(--card)}
+
+  /* metrics */
+  .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+  .metric{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px}
+  .metric .num{font-family:var(--mono);font-size:30px;font-weight:600;color:var(--txt);letter-spacing:-.02em}
+  .metric .num.a{color:var(--accent)}.metric .num.b{color:var(--accent2)}.metric .num.c{color:var(--accent3)}
+  .metric .lbl{font-size:13px;color:var(--muted);margin-top:6px}
+
+  /* architecture */
+  .arch{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:stretch}
+  .layer{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 16px;position:relative}
+  .layer .ic{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:15px;font-weight:600;margin-bottom:14px}
+  .layer h3{font-size:15px;font-weight:600;margin-bottom:8px}
+  .layer p{font-size:12.5px;color:var(--muted);line-height:1.55}
+  .layer .stack{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+  .i1{background:rgba(108,140,255,.14);color:var(--accent)}
+  .i2{background:rgba(34,211,166,.14);color:var(--accent2)}
+  .i3{background:rgba(245,167,66,.14);color:var(--accent3)}
+  .i4{background:rgba(255,107,122,.14);color:var(--danger)}
+  .i5{background:rgba(141,154,181,.14);color:var(--muted)}
+  .flowline{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:28px;font-family:var(--mono);font-size:12px;color:var(--dim);flex-wrap:wrap}
+  .flowline span{color:var(--muted)}
+  .arrow{color:var(--accent)}
+
+  /* tech chips */
+  .techgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .techcard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px}
+  .techcard h3{font-size:15px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .techcard h3 .d{width:8px;height:8px;border-radius:2px}
+  .techcard p{font-size:13px;color:var(--muted);margin-bottom:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-family:var(--mono);font-size:11.5px;color:var(--muted);background:var(--bg2);border:1px solid var(--border);padding:5px 9px;border-radius:6px}
+
+  /* features */
+  .featgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .feat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;transition:.2s}
+  .feat:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .feat .fn{font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:10px}
+  .feat h3{font-size:16px;font-weight:600;margin-bottom:8px}
+  .feat p{font-size:13px;color:var(--muted)}
+
+  /* code + data flow */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .codebox{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  .codebox .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--border)}
+  .codebox .bar i{width:9px;height:9px;border-radius:50%;background:var(--border)}
+  .codebox .bar .name{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-left:8px}
+  pre{padding:18px 20px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.75;color:#c3cde3}
+  .k{color:var(--accent)}.s{color:var(--accent2)}.c{color:var(--dim)}.f{color:var(--accent3)}
+  .steps{counter-reset:st}
+  .step{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--border)}
+  .step:last-child{border:none}
+  .step .n{counter-increment:st;flex:none;width:30px;height:30px;border-radius:8px;background:rgba(108,140,255,.12);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:600}
+  .step .n:before{content:counter(st)}
+  .step h4{font-size:14px;font-weight:600;margin-bottom:3px}
+  .step p{font-size:12.5px;color:var(--muted)}
+
+  /* quickstart */
+  .cmd{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;font-family:var(--mono);font-size:13px;line-height:2;color:var(--muted)}
+  .cmd .p{color:var(--accent2)}
+  .cmd .cm{color:var(--dim)}
+
+  /* compliance */
+  .notice{background:rgba(245,167,66,.06);border:1px solid rgba(245,167,66,.25);border-radius:12px;padding:20px 22px;font-size:13.5px;color:var(--muted)}
+  .notice b{color:var(--accent3)}
+
+  footer{padding:40px 0;text-align:center;color:var(--dim);font-size:13px}
+  footer .mono{font-family:var(--mono)}
+
+  @media(max-width:820px){
+    h1{font-size:36px}
+    .metrics{grid-template-columns:repeat(2,1fr)}
+    .arch{grid-template-columns:1fr}
+    .techgrid,.featgrid,.two{grid-template-columns:1fr}
+    .navlinks{display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="brand"><span class="dot"></span> Web3 Creator Hub</a>
+    <div class="navlinks">
+      <a href="#arch">架构</a>
+      <a href="#tech">技术栈</a>
+      <a href="#features">功能</a>
+      <a href="#code">代码</a>
+      <a href="#start">运行</a>
+    </div>
+    <div class="navtag">v1.0 · full-stack</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge"><span class="pulse"></span> 从 0 到 1 的完整链上产品</div>
+    <h1>让创作被<span>链上激励</span><br>的全栈平台</h1>
+    <p>创作者发布内容，读者用代币打赏，质押代币铸造会员 NFT。链上端负责资产与规则，链下端负责体验与数据索引——一套覆盖 Solidity、Rust、TypeScript 的生产级脚手架。</p>
+    <div class="cta">
+      <a href="#arch" class="btn btn-primary">查看架构 <span>→</span></a>
+      <a href="#start" class="btn btn-ghost">本地运行</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><div class="num a">5</div><div class="lbl">架构分层</div></div>
+      <div class="metric"><div class="num b">4</div><div class="lbl">Solidity 合约</div></div>
+      <div class="metric"><div class="num c">3</div><div class="lbl">编程语言</div></div>
+      <div class="metric"><div class="num">7+</div><div class="lbl">工程文档</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="arch">
+  <div class="wrap">
+    <div class="eyebrow">01 / Architecture</div>
+    <h2>五层架构，链上与链下各司其职</h2>
+    <p class="lead">Web3 不只是「前端 + 后端」。资产规则放链上，内容和体验放链下，索引器负责把链上事件投影成可查询的数据。</p>
+    <div class="arch">
+      <div class="layer">
+        <div class="ic i1">◈</div>
+        <h3>链端</h3>
+        <p>资产规则、转账、质押、凭证，由全网节点共同维护。</p>
+        <div class="stack">Solidity · Hardhat</div>
+      </div>
+      <div class="layer">
+        <div class="ic i2">▣</div>
+        <h3>前端 dApp</h3>
+        <p>钱包连接、签名登录、读链与提交交易。</p>
+        <div class="stack">Next.js · wagmi · viem</div>
+      </div>
+      <div class="layer">
+        <div class="ic i3">▤</div>
+        <h3>后端 API</h3>
+        <p>用户、内容、权限、聚合查询，SIWE 会话。</p>
+        <div class="stack">Fastify · Prisma · PG</div>
+      </div>
+      <div class="layer">
+        <div class="ic i4">⇄</div>
+        <h3>索引器</h3>
+        <p>扫描链上事件写入数据库，供前端高效查询。</p>
+        <div class="stack">viem · Rust 分析</div>
+      </div>
+      <div class="layer">
+        <div class="ic i5">⬡</div>
+        <h3>运维管理</h3>
+        <p>容器编排、监控指标、CI 与管理后台。</p>
+        <div class="stack">Docker · GH Actions</div>
+      </div>
+    </div>
+    <div class="flowline">
+      <span>钱包签名</span><b class="arrow">→</b>
+      <span>后端 API</span><b class="arrow">→</b>
+      <span>合约写链</span><b class="arrow">→</b>
+      <span>事件日志</span><b class="arrow">→</b>
+      <span>索引器</span><b class="arrow">→</b>
+      <span>数据库</span><b class="arrow">→</b>
+      <span>前端展示</span>
+    </div>
+  </div>
+</section>
+
+<section id="tech">
+  <div class="wrap">
+    <div class="eyebrow">02 / Tech stack</div>
+    <h2>三种语言，一套系统</h2>
+    <p class="lead">每种语言都用在它最擅长的位置，而不是为了炫技堆砌。</p>
+    <div class="techgrid">
+      <div class="techcard">
+        <h3><span class="d" style="background:var(--accent)"></span>链端 · Solidity</h3>
+        <p>四份合约覆盖代币、会员凭证、质押与打赏，基于 OpenZeppelin 安全组件。</p>
+        <div class="chips">
+          <span class="chip">Solidity 0.8.24</span><span class="chip">OpenZeppelin</span>
+          <span class="chip">ERC20 / ERC721</span><span class="chip">ERC20Permit</span>
+          <span class="chip">ReentrancyGuard</span><span class="chip">Hardhat</span>
+        </div>
+      </div>
+      <div class="techcard">
+        <h3><span class="d" style="background:var(--accent2)"></span>分析端 · Rust</h3>
+        <p>链上事件分析 CLI，分页扫描日志，纯函数聚合，整数运算保证金额精度。</p>
+        <div class="chips">
+          <span class="chip">Rust 2021</span><span class="chip">alloy-rs</span>
+          <span class="chip">tokio</span><span class="chip">clap</span>
+          <span class="chip">serde</span><span class="chip">cargo test</span>
+        </div>
+      </div>
+      <div class="techcard">
+        <h3><span class="d" style="background:var(--accent3)"></span>应用端 · TypeScript</h3>
+        <p>全栈类型安全，从合约 ABI 到 API 到页面组件，一条类型链打通。</p>
+        <div class="chips">
+          <span class="chip">Next.js 14</span><span class="chip">wagmi / viem</span>
+          <span class="chip">RainbowKit</span><span class="chip">Fastify</span>
+          <span class="chip">Prisma</span><span class="chip">Tailwind</span>
+        </div>
+      </div>
+      <div class="techcard">
+        <h3><span class="d" style="background:var(--muted)"></span>基础设施</h3>
+        <p>本地可一键拉起，生产可平滑替换托管服务。</p>
+        <div class="chips">
+          <span class="chip">PostgreSQL</span><span class="chip">Redis</span>
+          <span class="chip">Docker Compose</span><span class="chip">GitHub Actions</span>
+          <span class="chip">SIWE / JWT</span><span class="chip">Prometheus</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="eyebrow">03 / Features</div>
+    <h2>可运行，也可讲述的功能</h2>
+    <p class="lead">每个功能都能在面试或接单时演示，并说清楚背后的设计取舍。</p>
+    <div class="featgrid">
+      <div class="feat"><div class="fn">AUTH</div><h3>SIWE 签名登录</h3><p>钱包签名换 JWT，私钥始终在用户手里，服务端不存密码。</p></div>
+      <div class="feat"><div class="fn">CONTENT</div><h3>创作者内容</h3><p>发布、列表、详情、删除（仅作者），内容存库不上链。</p></div>
+      <div class="feat"><div class="fn">TIPPING</div><h3>链上打赏</h3><p>ERC20 打赏事件上链，索引器投影进库，收入可追溯。</p></div>
+      <div class="feat"><div class="fn">STAKING</div><h3>质押铸造 NFT</h3><p>质押达标铸造会员凭证，解押自动销毁，本金可退回。</p></div>
+      <div class="feat"><div class="fn">ANALYTICS</div><h3>Rust 链上分析</h3><p>扫描事件出报表，Top 创作者排行、打赏画像一键导出 JSON。</p></div>
+      <div class="feat"><div class="fn">ADMIN</div><h3>管理后台</h3><p>用户、内容、打赏、质押、索引区块状态集中可视。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="code">
+  <div class="wrap">
+    <div class="eyebrow">04 / Under the hood</div>
+    <h2>代码与数据流</h2>
+    <p class="lead">左边是一段真实的合约逻辑，右边是一次打赏从链上到界面的完整旅程。</p>
+    <div class="two">
+      <div class="codebox">
+        <div class="bar"><i></i><i></i><i></i><span class="name">TipJar.sol</span></div>
+<pre><span class="c">// 打赏：转账 + 记录 + 发事件</span>
+<span class="k">function</span> <span class="f">tip</span>(address to, uint256 amount, string <span class="k">calldata</span> message) <span class="k">external</span> {
+    <span class="k">require</span>(to != address(0), <span class="s">"zero address"</span>);
+    <span class="k">require</span>(amount > 0, <span class="s">"zero amount"</span>);
+    token.safeTransferFrom(msg.sender, to, amount);
+
+    uint256 id = ++tipCount;
+    tips[id] = TipRecord(msg.sender, to, amount, message, block.timestamp);
+    <span class="k">emit</span> <span class="f">Tipped</span>(id, msg.sender, to, amount, message);
+}</pre>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n"></div><div><h4>读者连接钱包并签名</h4><p>SIWE 登录拿到会话，前端用 wagmi 读余额。</p></div></div>
+        <div class="step"><div class="n"></div><div><h4>授权并提交打赏交易</h4><p>先 approve，再调用 tip，ERC20 从读者转到创作者。</p></div></div>
+        <div class="step"><div class="n"></div><div><h4>合约发出 Tipped 事件</h4><p>链上留下不可篡改的打赏凭证。</p></div></div>
+        <div class="step"><div class="n"></div><div><h4>索引器扫描并入库</h4><p>解码日志写入 PostgreSQL，Rust 工具可另出分析报表。</p></div></div>
+        <div class="step"><div class="n"></div><div><h4>前端查询展示</h4><p>接口读库拿到聚合结果，页面即时刷新排行榜。</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="eyebrow">05 / Quick start</div>
+    <h2>本地三分钟跑起来</h2>
+    <p class="lead">一条脚本初始化，几个终端分别跑链、后端、前端和索引器。</p>
+    <div class="cmd">
+<span class="cm"># 一键初始化（依赖、环境变量、数据库）</span>
+<span class="p">$</span> ./scripts/setup.sh
+
+<span class="cm"># 终端 1：本地链</span>
+<span class="p">$</span> pnpm --filter @hy4/contracts node
+
+<span class="cm"># 终端 2：部署合约，把地址回填到 .env</span>
+<span class="p">$</span> pnpm --filter @hy4/contracts exec hardhat run scripts/deploy.ts --network localhost
+
+<span class="cm"># 终端 3 / 4 / 5</span>
+<span class="p">$</span> pnpm backend:dev
+<span class="p">$</span> pnpm frontend:dev
+<span class="p">$</span> pnpm indexer:dev
+
+<span class="cm"># Rust 分析（可选）</span>
+<span class="p">$</span> cargo test --manifest-path packages/analytics-rs/Cargo.toml
+    </div>
+    <div class="notice" style="margin-top:24px">
+      <b>合规提示：</b>本项目用于技术开发学习。中国大陆 2021 年通知禁止虚拟货币相关业务活动，请勿面向境内用户提供交易、兑换或代币融资服务。上线前需完成合约审计、合规确认与多签密钥管理。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="mono">Web3 Creator Hub · Solidity / Rust / TypeScript · 从 0 到 1 的全栈链上产品</p>
+    <p style="margin-top:8px">GitHub Pages 托管：将此目录发布为站点即可访问</p>
+  </div>
+</footer>
+
+</body>
+</html>

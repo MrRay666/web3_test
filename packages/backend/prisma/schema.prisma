@@ -1,0 +1,74 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  address      String   @unique
+  nonce        String?
+  createdAt    DateTime @default(now())
+  posts        Post[]
+  tipsSent     Tip[]    @relation("TipSender")
+  tipsReceived Tip[]    @relation("TipReceiver")
+  stakes       Stake[]
+}
+
+model Nonce {
+  address   String   @id
+  value     String
+  expiresAt DateTime
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id])
+  title     String
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
+model Tip {
+  id          String   @id @default(cuid())
+  chainId     Int
+  eventId     String   @unique
+  txHash      String   @unique
+  fromAddress String
+  toAddress   String
+  amount      String
+  message     String?
+  timestamp   DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([toAddress])
+  @@index([fromAddress])
+}
+
+model Stake {
+  id        String   @id @default(cuid())
+  chainId   Int
+  eventId   String   @unique
+  txHash    String   @unique
+  address   String
+  amount    String
+  tokenId   Int?
+  type      String
+  timestamp DateTime
+  createdAt DateTime @default(now())
+
+  @@index([address])
+}
+
+model Cursor {
+  id        String   @id @default("main")
+  lastBlock BigInt   @default(0)
+  updatedAt DateTime @updatedAt
+}

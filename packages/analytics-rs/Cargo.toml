@@ -1,0 +1,33 @@
+[package]
+name = "creator-analytics"
+version = "0.1.0"
+edition = "2021"
+description = "On-chain analytics CLI for Web3 Creator Hub, built with alloy-rs"
+
+[dependencies]
+# Ethereum 交互：alloy 是 Rust 生态新一代以太坊库（ethers-rs 的继任者）
+alloy = { version = "0.8", features = ["full"] }
+# CLI 参数解析
+clap = { version = "4.5", features = ["derive", "env"] }
+# 错误处理
+anyhow = "1.0"
+# 异步运行时
+tokio = { version = "1.41", features = ["macros", "rt-multi-thread"] }
+# 序列化
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+# URL 解析（与 alloy HTTP transport 使用同一个 url crate）
+url = "2.5"
+# 日志
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+# 时间
+chrono = { version = "0.4", features = ["serde"] }
+
+[dev-dependencies]
+pretty_assertions = "1.4"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true

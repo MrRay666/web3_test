@@ -1,0 +1,14 @@
+{
+  "name": "@hy4/indexer",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx ../backend/src/indexer/worker.ts",
+    "start": "tsx ../backend/src/indexer/worker.ts",
+    "build": "echo 'indexer shares backend source; no separate build'",
+    "test": "echo 'no indexer unit tests yet'"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.1"
+  }
+}

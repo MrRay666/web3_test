@@ -1,0 +1,25 @@
+{
+  "name": "hy4-web3",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @hy4/backend --filter @hy4/frontend dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "contracts:compile": "pnpm --filter @hy4/contracts compile",
+    "contracts:test": "pnpm --filter @hy4/contracts test",
+    "contracts:deploy:sepolia": "pnpm --filter @hy4/contracts deploy:sepolia",
+    "backend:dev": "pnpm --filter @hy4/backend dev",
+    "frontend:dev": "pnpm --filter @hy4/frontend dev",
+    "indexer:dev": "pnpm --filter @hy4/indexer dev",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down",
+    "analytics:test": "cargo test --manifest-path packages/analytics-rs/Cargo.toml",
+    "analytics:run": "cargo run --manifest-path packages/analytics-rs/Cargo.toml --"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "tsx": "^4.19.1"
+  }
+}

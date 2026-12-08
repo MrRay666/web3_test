@@ -1,0 +1,4 @@
+packages:
+  - 'packages/*'
+  # analytics-rs 由 Cargo 管理，不属于 pnpm workspace
+  - '!packages/analytics-rs'
